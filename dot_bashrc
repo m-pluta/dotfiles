@@ -122,8 +122,8 @@ if command -v direnv >/dev/null 2>&1; then
   eval "$(direnv hook bash)"
 fi
 
-if command -v zoxide >/dev/null 2>&1; then
-    eval "$(zoxide init bash)"
+if command -v fzf >/dev/null 2>&1; then
+  eval "$(fzf --bash)"
 fi
 
 # eval "$(ssh-agent -s)" >> ~/.ssh/logs 2>&1
@@ -145,18 +145,12 @@ export PAGER=less
 export LESS='-R'
 
 # jj dynamic autocompletions
-source <(COMPLETE=bash jj)
-
-eval "$(zoxide init bash)"
+if command -v jj >/dev/null 2>&1; then
+  source <(COMPLETE=bash jj)
+fi
 
 # zellij auto-start
-# eval "$(zellij setup --generate-auto-start bash)"
-
-export PATH="$(go env GOPATH)/bin:$PATH"
-export PATH="$PATH:$(yarn global bin)"
-
-# uv
-export PATH="/home/mikey/snap/code/217/.local/share/../bin:$PATH"
+eval "$(zellij setup --generate-auto-start bash)"
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm

@@ -5,18 +5,9 @@
     ],
     "defaultMode": "auto"
   },
-  "model": "sonnet",
+  "model": "opus",
   "hooks": {
     "PreToolUse": [
-      {
-        "matcher": "Skill",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "NODE_COMPILE_CACHE=$HOME/.cache/ccstatusline-node ccstatusline --hook"
-          }
-        ]
-      },
       {
         "matcher": "Edit|Write",
         "hooks": [
@@ -48,33 +39,6 @@
           }
         ]
       }
-    ],
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "NODE_COMPILE_CACHE=$HOME/.cache/ccstatusline-node ccstatusline --hook"
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/herdr-tab-title.sh",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "SessionStart": [
-      {
-        "matcher": "^(startup|resume|clear|compact|fork)$",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash '/home/mikey/.claude/hooks/herdr-agent-state.sh' session",
-            "timeout": 10
-          }
-        ]
-      }
     ]
   },
   "worktree": {
@@ -82,15 +46,9 @@
   },
   "statusLine": {
     "type": "command",
-    "command": "NODE_COMPILE_CACHE=$HOME/.cache/ccstatusline-node ccstatusline",
+    "command": "~/.claude/statusline.sh",
     "padding": 0,
     "refreshInterval": 1
-  },
-  "enabledPlugins": {
-    "code-simplifier@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": false,
-    "typescript-lsp@claude-plugins-official": false,
-    "pyright-lsp@claude-plugins-official": true
   },
   "effortLevel": "xhigh",
   "modelSettings": {
@@ -99,11 +57,18 @@
     },
     "claude-sonnet-5": {
       "effortLevel": "medium"
+    },
+    "claude-opus-5-5": {
+      "effortLevel": "medium"
+    },
+    "claude-sonnet-5-5": {
+      "effortLevel": "low"
     }
   },
   "promptSuggestionEnabled": false,
   "awaySummaryEnabled": false,
   "tui": "fullscreen",
+  "prefersReducedMotion": true,
   "theme": "dark-ansi",
   "editorMode": "normal",
   "autoCompactEnabled": true,
