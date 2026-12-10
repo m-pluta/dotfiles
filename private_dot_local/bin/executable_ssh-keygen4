@@ -1,4 +1,4 @@
-#!/bin/bash
+#!/usr/bin/env bash
 # Runs the real ssh-keygen, but draws a big "4" inside the randomart box.
 set -o pipefail
 
