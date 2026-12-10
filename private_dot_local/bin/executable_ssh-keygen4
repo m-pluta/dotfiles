@@ -2,7 +2,21 @@
 # Runs the real ssh-keygen, but draws a big "4" inside the randomart box.
 set -o pipefail
 
-/usr/bin/ssh-keygen "$@" | perl -e '
+# The first ssh-keygen in PATH that is not this script
+self=$(readlink -f "$0")
+real=
+for p in $(type -ap ssh-keygen); do
+	if [ "$(readlink -f "$p")" != "$self" ]; then
+		real=$p
+		break
+	fi
+done
+if [ -z "$real" ]; then
+	echo "ssh-keygen: no ssh-keygen in PATH" >&2
+	exit 127
+fi
+
+"$real" "$@" | perl -e '
 	$| = 1;
 	my @four = (
 		"                 ",
